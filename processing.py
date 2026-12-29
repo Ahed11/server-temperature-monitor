@@ -1,5 +1,15 @@
 """Предварительная обработка температурного сигнала."""
 
+from math import isfinite
+
+
+def quantize_signal(samples, step):
+    """Округлить температуру до ближайшего уровня с шагом step."""
+    if (isinstance(step, bool) or not isinstance(step, (int, float))
+            or not isfinite(step) or step <= 0):
+        raise ValueError("Шаг квантования должен быть конечным положительным числом.")
+    return [(t, round(value / step) * step) for t, value in samples]
+
 
 def moving_average(samples, window_size):
     """Причинное скользящее среднее; в начале окно короче."""

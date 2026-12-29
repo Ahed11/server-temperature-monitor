@@ -424,4 +424,60 @@
       </root>
     </mxGraphModel>
   </diagram>
+  <diagram id="07_lab3_hardware" name="7. ЛР3 — модель аппаратной части">
+    <mxGraphModel dx="1260" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="390" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="model" value="Математическая модель&#10;T(t)&#10;sensor.py" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#25364B;strokeWidth=1.5;fontColor=#25364B;fontFamily=Arial;fontSize=17;fillColor=#ECF3FA;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="30" y="30" width="240" height="110" />
+        </mxCell>
+        <mxCell id="gen" value="Генератор 10 Гц&#10;1200 пар (t, T)&#10;sensor.py" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#25364B;strokeWidth=1.5;fontColor=#25364B;fontFamily=Arial;fontSize=17;fillColor=#ECF3FA;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="315" y="30" width="240" height="110" />
+        </mxCell>
+        <mxCell id="rx" value="Приём данных&#10;Последовательность пар&#10;acquisition.py" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#25364B;strokeWidth=1.5;fontColor=#25364B;fontFamily=Arial;fontSize=17;fillColor=#ECF3FA;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="600" y="30" width="240" height="110" />
+        </mxCell>
+        <mxCell id="buf" value="Буфер сеанса&#10;1200 отсчётов&#10;acquisition.py" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#25364B;strokeWidth=1.5;fontColor=#25364B;fontFamily=Arial;fontSize=17;fillColor=#ECF3FA;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="885" y="30" width="240" height="110" />
+        </mxCell>
+        <mxCell id="sample" value="Выборка 1 Гц&#10;120 отсчётов, шаг 10&#10;acquisition.py" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#25364B;strokeWidth=1.5;fontColor=#25364B;fontFamily=Arial;fontSize=17;fillColor=#ECF3FA;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="885" y="210" width="240" height="110" />
+        </mxCell>
+        <mxCell id="quant" value="Квантование 0,1 °C&#10;120 значений&#10;processing.py" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#25364B;strokeWidth=1.5;fontColor=#25364B;fontFamily=Arial;fontSize=17;fillColor=#FFF3D6;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="600" y="210" width="240" height="110" />
+        </mxCell>
+        <mxCell id="filter" value="Скользящее среднее&#10;Окно 5; 120 значений&#10;processing.py" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#25364B;strokeWidth=1.5;fontColor=#25364B;fontFamily=Arial;fontSize=17;fillColor=#E6F3E9;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="315" y="210" width="240" height="110" />
+        </mxCell>
+        <mxCell id="viz" value="Графики Matplotlib&#10;Модель и обработка&#10;visualization.py" style="rounded=0;whiteSpace=wrap;html=0;strokeColor=#25364B;strokeWidth=1.5;fontColor=#25364B;fontFamily=Arial;fontSize=17;fillColor=#E6F3E9;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="30" y="210" width="240" height="110" />
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#25364B;strokeWidth=1.6;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" edge="1" source="model" target="gen">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#25364B;strokeWidth=1.6;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" edge="1" source="gen" target="rx">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#25364B;strokeWidth=1.6;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" edge="1" source="rx" target="buf">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#25364B;strokeWidth=1.6;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" edge="1" source="buf" target="sample">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#25364B;strokeWidth=1.6;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" edge="1" source="sample" target="quant">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#25364B;strokeWidth=1.6;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" edge="1" source="quant" target="filter">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;strokeColor=#25364B;strokeWidth=1.6;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" parent="1" edge="1" source="filter" target="viz">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="note" value="Время модельное, 120 с. Графики получают все четыре ряда; SQLite и Fernet — ЛР № 4." style="text;html=0;strokeColor=none;fillColor=none;align=center;fontFamily=Arial;fontSize=16;fontColor=#25364B;" parent="1" vertex="1">
+          <mxGeometry as="geometry" x="30" y="335" width="1095" height="40" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
 </mxfile>
