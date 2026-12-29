@@ -68,7 +68,9 @@ class PipelineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as output:
             result = subprocess.run(
                 [sys.executable, str(project_dir / "main.py"),
-                 "--no-show", "--output-dir", output],
+                 "--no-show", "--output-dir", output,
+                 "--db", str(Path(output) / "test.sqlite3"),
+                 "--key", str(Path(output) / "test.key")],
                 cwd=project_dir, check=True, capture_output=True, text=True)
             self.assertIn("Quantized:           120", result.stdout)
             for name in ("signal_overview.png", "quantization_detail.png"):

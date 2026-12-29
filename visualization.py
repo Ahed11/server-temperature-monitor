@@ -78,3 +78,29 @@ def plot_signals(buffer, sampled, quantized, filtered, step,
     else:
         plt.close(overview)
         plt.close(detail)
+
+
+def plot_history(quantized, filtered, session, output_dir, show=True):
+    """График данных, прочитанных и расшифрованных из SQLite."""
+    import matplotlib
+    if not show:
+        matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    fig, ax = plt.subplots(figsize=(10, 5), constrained_layout=True)
+    ax.plot(*zip(*quantized), ".-", color="#b04022", markersize=3,
+            label=f"Квантование, {session['quantization_step']:g} °C")
+    ax.plot(*zip(*filtered), color="#217858", linewidth=2,
+            label=f"SMA, окно {session['window_size']}")
+    ax.set_title(f"Восстановленные из SQLite данные — сеанс {session['id']}")
+    ax.set_xlabel("Время, с")
+    ax.set_ylabel("Температура, °C")
+    ax.legend()
+    ax.grid(alpha=0.25)
+    fig.savefig(output_dir / f"history_session_{session['id']}.png", dpi=180)
+    if show:
+        plt.show()
+    else:
+        plt.close(fig)

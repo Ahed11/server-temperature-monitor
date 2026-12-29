@@ -1,0 +1,24 @@
+// SQLite: структура БД, согласованная в ЛР1 и реализованная в ЛР4.
+Table sensors {
+  id integer [pk, increment]
+  name text [not null, unique]
+}
+Table sessions {
+  id integer [pk, increment]
+  sensor_id integer [not null]
+  started_at text [not null, note: 'UTC, ISO 8601']
+  sample_rate_hz real [not null]
+  window_size integer [not null]
+  quantization_step real [not null]
+}
+Table measurements {
+  id integer [pk, increment]
+  session_id integer [not null]
+  sample_index integer [not null]
+  encrypted_payload blob [not null, note: 'Fernet token: JSON с raw_c и filtered_c']
+  indexes {
+    (session_id, sample_index) [unique]
+  }
+}
+Ref: sessions.sensor_id > sensors.id
+Ref: measurements.session_id > sessions.id

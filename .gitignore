@@ -14,3 +14,16 @@ venv/
 
 # Generated plots
 plots/
+
+# Local storage and separate secret key
+data/
+secrets/
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
